@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
@@ -42,6 +42,9 @@ function readAttribution(): Attribution {
 
 export default function SignupForm() {
   const router = useRouter();
+  // Unique ids: the page shows this form twice, so labels must point at their own inputs.
+  const uid = useId();
+  const id = (name: string) => `${uid}-${name}`;
   const startedAt = useRef<number>(0);
   const [attr, setAttr] = useState<Attribution>(EMPTY);
   const [busy, setBusy] = useState(false);
@@ -92,26 +95,26 @@ export default function SignupForm() {
   const err = (f: string) => (fieldError?.field === f ? <p className="error" role="alert">{fieldError.message}</p> : null);
 
   return (
-    <form className="form-card" onSubmit={onSubmit} noValidate id="signup-form">
+    <form className="form-card" onSubmit={onSubmit} noValidate>
       <h3>Get the free feed</h3>
       {formError && <div className="form-error" role="alert">{formError}</div>}
 
       <div className="field">
-        <label htmlFor="firstName">First name</label>
-        <input id="firstName" name="firstName" type="text" autoComplete="given-name" maxLength={60} required />
+        <label htmlFor={id("firstName")}>First name</label>
+        <input id={id("firstName")} name="firstName" type="text" autoComplete="given-name" maxLength={60} required />
         {err("firstName")}
       </div>
 
       <div className="field">
-        <label htmlFor="email">Email</label>
-        <input id="email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={254} required />
+        <label htmlFor={id("email")}>Email</label>
+        <input id={id("email")} name="email" type="email" autoComplete="email" inputMode="email" maxLength={254} required />
         {err("email")}
       </div>
 
       {/* Honeypot: hidden from people, bots fill it in. */}
       <div className="hp" aria-hidden="true">
-        <label htmlFor="company">Company</label>
-        <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={id("company")}>Company</label>
+        <input id={id("company")} name="company" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <label className="check">
