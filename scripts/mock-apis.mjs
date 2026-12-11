@@ -11,6 +11,7 @@ http.createServer(async (req, res) => {
   if (url.pathname.startsWith("/airtable/")) {
     const parts = url.pathname.split("/").filter(Boolean); // airtable, base, table, [id]
     if (req.method === "GET") {
+      if (!url.searchParams.get("filterByFormula")) return json(res, 200, { records: [...records].map(([id, f]) => ({ id, fields: f })) });
       const m = /\{normalized_email\}='(.*)'/.exec(url.searchParams.get("filterByFormula") || "");
       const hit = [...records].find(([, f]) => f.normalized_email === m?.[1]);
       return json(res, 200, { records: hit ? [{ id: hit[0], fields: hit[1] }] : [] });
@@ -25,7 +26,7 @@ http.createServer(async (req, res) => {
   }
   if (url.pathname === "/resend/emails") {
     const k = req.headers["idempotency-key"];
-    if (!keys.has(k)) { keys.add(k); sent.push({ to: JSON.parse(body).to, key: k }); }
+    if (!k || !keys.has(k)) { if (k) keys.add(k); const b = JSON.parse(body); sent.push({ to: b.to, key: k, subject: b.subject, text: b.text }); }
     return json(res, 200, { id: `em_${sent.length}` });
   }
   json(res, 404, {});

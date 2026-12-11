@@ -76,3 +76,21 @@ export async function upsertByNormalizedEmail(fields: Fields): Promise<{ id: str
 export async function updateRecord(id: string, fields: Fields): Promise<void> {
   await call(`${tableUrl()}/${id}`, { method: "PATCH", body: JSON.stringify({ fields }) });
 }
+
+/** Read every record (only the named fields), 100 per call. Returns rows and how many calls it took. */
+export async function listAll(fields: string[]): Promise<{ rows: Record<string, unknown>[]; calls: number }> {
+  const rows: Record<string, unknown>[] = [];
+  let offset: string | undefined;
+  let calls = 0;
+  do {
+    const params = new URLSearchParams();
+    params.set("pageSize", "100");
+    for (const f of fields) params.append("fields[]", f);
+    if (offset) params.set("offset", offset);
+    const data = await call<{ records: AirtableRecord[]; offset?: string }>(`${tableUrl()}?${params.toString()}`);
+    calls++;
+    for (const r of data.records) rows.push(r.fields);
+    offset = data.offset;
+  } while (offset && calls < 50);
+  return { rows, calls };
+}

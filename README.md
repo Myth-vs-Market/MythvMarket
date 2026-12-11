@@ -71,6 +71,13 @@ npm run build
 
 `scripts/mock-apis.mjs` is a local stand-in for Airtable and Resend. Point `AIRTABLE_API_URL` and `RESEND_API_URL` at it to test the whole flow without real keys.
 
+## Weekly limits check
+
+`/api/cron/usage` runs every Monday 01:00 UTC (09:00 Manila) on production (schedule in `vercel.json`). It counts usage from Airtable, compares it with the free-plan limits in `lib/usage.ts`, and emails a summary to `ALERT_TO` (default support@mythvsmarket.com). The subject says "ACTION NEEDED" when anything is at 70% of a limit, a welcome email FAILED or needs REVIEW, or one is stuck in PENDING.
+
+- Production needs `CRON_SECRET` (any long random string) in Vercel → Environment Variables → Production. Vercel sends it automatically; without it the route refuses to run.
+- On a preview, open `/api/cron/usage` to see the report, or `/api/cron/usage?send=1` to also send the email.
+
 ## Limits to watch (free plans)
 
 - **Airtable:** 1,000 API calls per month. A new signup uses about 3 calls, so that's roughly 300 signups a month.

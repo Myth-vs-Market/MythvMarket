@@ -62,3 +62,25 @@ export async function sendWelcome(opts: { to: string; firstName: string; idempot
   }
   return { status: "REVIEW", error: lastError, attempts: MAX_ATTEMPTS };
 }
+
+/** Plain internal email (used for the weekly limits check). Throws on failure. */
+export async function sendInternal(opts: { to: string; subject: string; text: string }): Promise<string> {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) throw new Error("RESEND_API_KEY is not set");
+  const res = await fetch(`${process.env.RESEND_API_URL || "https://api.resend.com"}/emails`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      from: process.env.WELCOME_FROM || `Myth vs Market <${SUPPORT_EMAIL}>`,
+      to: [opts.to],
+      subject: opts.subject,
+      text: opts.text,
+      tags: [{ name: "type", value: "internal" }],
+    }),
+    cache: "no-store",
+    signal: AbortSignal.timeout(10000),
+  });
+  const text = await res.text();
+  if (!res.ok) throw new Error(`Resend ${res.status}: ${text.slice(0, 200)}`);
+  return (JSON.parse(text) as { id?: string }).id ?? "";
+}

@@ -76,3 +76,34 @@ test("welcome email escapes name and falls back to 'there'", () => {
   assert.ok(welcomeText("").startsWith("Hi there,"));
   assert.ok(welcomeHtml("Ana").includes("whatsapp.com/channel/0029VbEVyVnDzgT7SS2bvb3x") && welcomeText("Ana").includes("Market Behavior Engine") && welcomeText("Ana").includes("mythvsmarket.com/receipts"));
 });
+
+import { buildReport, reportSubject, LIMITS } from "../lib/usage.ts";
+
+test("usage report: quiet week is OK", () => {
+  const now = new Date("2026-12-14T01:00:00Z");
+  const rows = [
+    { created_at: "2026-12-10T10:00:00Z", welcome_sent_at: "2026-12-10T10:00:05Z", welcome_status: "SENT", email_status: "ACTIVE", is_test: false },
+    { created_at: "2026-12-11T10:00:00Z", welcome_status: "REVIEW", email_status: "ACTIVE", is_test: true },
+  ];
+  const r = buildReport(rows, now, 1);
+  assert.equal(r.signupsThisMonth, 1);
+  assert.equal(r.testRecords, 1);
+  assert.equal(r.needsReview, 1);
+  assert.ok(reportSubject(r).includes("ACTION NEEDED")); // because of the REVIEW
+});
+
+test("usage report: warns near limits", () => {
+  const now = new Date("2026-12-14T01:00:00Z");
+  const rows = Array.from({ length: Math.ceil(LIMITS.airtableRecords * 0.75) }, (_, i) => ({
+    created_at: "2026-12-13T10:00:00Z",
+    welcome_sent_at: "2026-12-13T10:00:05Z",
+    welcome_status: "SENT",
+    email_status: "ACTIVE",
+    is_test: false,
+    i,
+  }));
+  const r = buildReport(rows, now, 8);
+  assert.ok(r.warnings.some((w) => w.startsWith("Airtable records")));
+  assert.ok(r.warnings.some((w) => w.includes("busiest day")) || r.warnings.some((w) => w.startsWith("Emails on busiest day")));
+  assert.ok(r.warnings.some((w) => w.startsWith("Airtable API calls")));
+});
