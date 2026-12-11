@@ -74,5 +74,5 @@ test("event mapping", () => {
 test("welcome email escapes name and falls back to 'there'", () => {
   assert.ok(welcomeHtml("<b>x</b>").includes("Hi &lt;b&gt;x&lt;/b&gt;,"));
   assert.ok(welcomeText("").startsWith("Hi there,"));
-  assert.ok(welcomeHtml("Ana").includes("whatsapp.com/channel/0029VbEVyVnDzgT7SS2bvb3x"));
+  assert.ok(welcomeHtml("Ana").includes("whatsapp.com/channel/0029VbEVyVnDzgT7SS2bvb3x") && welcomeText("Ana").includes("Market Behavior Engine") && welcomeText("Ana").includes("mythvsmarket.com/receipts"));
 });

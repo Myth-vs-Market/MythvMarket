@@ -96,7 +96,7 @@ export default function SignupForm() {
 
   return (
     <form className="form-card" onSubmit={onSubmit} noValidate>
-      <h3>Get the free feed</h3>
+      <h3>Join free</h3>
       {formError && <div className="form-error" role="alert">{formError}</div>}
 
       <div className="field">

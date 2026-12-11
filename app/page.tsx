@@ -1,4 +1,4 @@
-import { Hero, Problem, Philosophy, Method, Receipts, FreeOffer, FormBlock, Faq } from "@/components/blocks.tsx";
+import { Hero, Problem, Philosophy, Process, FreeChannel, Fit } from "@/components/blocks.tsx";
 
 export default function Home() {
   return (
@@ -6,11 +6,9 @@ export default function Home() {
       <Hero />
       <Problem />
       <Philosophy />
-      <Method />
-      <Receipts />
-      <FreeOffer />
-      <FormBlock />
-      <Faq />
+      <Process />
+      <FreeChannel />
+      <Fit />
     </>
   );
 }

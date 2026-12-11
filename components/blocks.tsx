@@ -1,25 +1,38 @@
-// Landing page sections as reusable blocks. Reorder or reuse them on other pages.
-// Rules for real content: label paper vs live results, include losses,
-// no made-up stats or testimonials.
-import SignupForm from "./SignupForm.tsx";
-import Placeholder from "./Placeholder.tsx";
+// Homepage sections as reusable blocks. Copy approved by Gloria (Website & Infrastructure
+// Handoff + Addendum, December 2026). Change wording only with her approval.
+import CtaLink from "./CtaLink.tsx";
+import RiskNote from "./RiskNote.tsx";
+import { ENGINE_NAME } from "@/lib/config.ts";
 
 export function Hero() {
   return (
     <section className="hero">
-      <div className="wrap hero-grid">
-        <div>
-          <p className="eyebrow">Free WhatsApp feed</p>
-          <h1>Trading myths, tested against the market.</h1>
-          <p className="lead">
-            Research plus human judgment, shared free on WhatsApp. Every result is labeled paper or live, losses included.
-          </p>
-          <Placeholder label="hero headline and subhead">
-            Gloria to supply the final headline and subhead. The text above is a working draft.
-          </Placeholder>
-        </div>
-        <div id="signup">
-          <SignupForm />
+      <div className="wrap narrow-hero">
+        <h1>
+          Market Behavior. <span className="myth">Not Market Mythology.</span>
+        </h1>
+        <p className="lead">
+          Research-informed four-hour forex and gold swing trading ideas, powered by our proprietary {ENGINE_NAME}.
+        </p>
+        <p>
+          Our approach starts with market direction and displacement — not a checklist of familiar chart patterns. We
+          developed our own technology to monitor the markets and surface price action worth reviewing.
+        </p>
+        <p className="motto">
+          Our technology watches. We evaluate. You decide whether to participate.
+          <br />
+          <span>Grab a piece of the market and go live your life.</span>
+        </p>
+        <div className="cta-row">
+          <CtaLink href="/join" cta="join" where="home_hero">
+            Join the Free WhatsApp Channel
+          </CtaLink>
+          <CtaLink href="/our-edge" cta="our_edge" where="home_hero" variant="secondary">
+            Explore Our Edge
+          </CtaLink>
+          <CtaLink href="/receipts" cta="receipts" where="home_hero" variant="secondary">
+            See the Receipts
+          </CtaLink>
         </div>
       </div>
     </section>
@@ -30,11 +43,11 @@ export function Problem() {
   return (
     <section className="section alt">
       <div className="wrap narrow">
-        <p className="eyebrow">The problem</p>
-        <h2>Most trading advice is a myth nobody checked.</h2>
-        <Placeholder label="the problem">
-          2–3 short paragraphs on the myths new traders run into. No claims we can&apos;t back up.
-        </Placeholder>
+        <h2>Trading shouldn&apos;t become another full-time job.</h2>
+        <p>
+          Hours watching charts. Conflicting strategies. Constantly checking whether you have missed a move. If trading
+          is supposed to fit around your life, why let it take over your day? We take a different approach.
+        </p>
       </div>
     </section>
   );
@@ -44,112 +57,94 @@ export function Philosophy() {
   return (
     <section className="section">
       <div className="wrap narrow">
-        <p className="eyebrow">Side-hustle philosophy</p>
-        <h2>Built for people with a day job.</h2>
-        <Placeholder label="side-hustle philosophy">
-          Gloria&apos;s view on trading as a side hustle: time commitment, risk, realistic expectations.
-        </Placeholder>
+        <h2>Our side-hustle philosophy</h2>
+        <p>
+          Trading can complement your career, business, family and other interests. You don&apos;t need to catch every
+          market move or trade every day. Our philosophy is simple: grab a piece of the market and go live your life.
+        </p>
+        <p>
+          We focus on selective four-hour opportunities. Some weeks offer interesting setups; others don&apos;t. We are
+          comfortable with both.
+        </p>
       </div>
     </section>
   );
 }
 
-export function Method() {
-  return (
-    <section className="section alt">
-      <div className="wrap">
-        <p className="eyebrow">How it works</p>
-        <h2>Research plus human judgment</h2>
-        <div className="cards">
-          <div className="card">
-            <h3>1. Research</h3>
-            <Placeholder label="research step" />
-          </div>
-          <div className="card">
-            <h3>2. Human judgment</h3>
-            <Placeholder label="judgment step" />
-          </div>
-          <div className="card">
-            <h3>3. Honest results</h3>
-            <p>
-              Every result is labeled <span className="tag paper">Paper</span> or <span className="tag live">Live</span>,
-              and losses are shown.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function Receipts() {
-  return (
-    <section className="section">
-      <div className="wrap">
-        <p className="eyebrow">Receipts</p>
-        <h2>Before and after</h2>
-        <Placeholder label="before/after receipts">
-          Real screenshots only. Each one labeled <span className="tag paper">Paper</span> or{" "}
-          <span className="tag live">Live</span>, with dates. Include losing trades. No made-up numbers or testimonials.
-        </Placeholder>
-      </div>
-    </section>
-  );
-}
-
-export function FreeOffer() {
-  return (
-    <section className="section alt">
-      <div className="wrap narrow center">
-        <p className="eyebrow">The free offer</p>
-        <h2>What you get, free</h2>
-        <ul style={{ textAlign: "left", display: "inline-block" }}>
-          <li>Access to the free Myth vs Market WhatsApp Channel</li>
-          <li>One welcome email with your link and setup steps</li>
-          <li>No card, no payment</li>
-        </ul>
-        <Placeholder label="offer details">What the free channel posts and how often.</Placeholder>
-      </div>
-    </section>
-  );
-}
-
-export function FormBlock() {
-  return (
-    <section className="section">
-      <div className="wrap" style={{ maxWidth: 520 }}>
-        <SignupForm />
-      </div>
-    </section>
-  );
-}
-
-const FAQS: { q: string; a: string }[] = [
-  { q: "Is it really free?", a: "Yes. The WhatsApp Channel is free and there's no card or payment." },
+const STEPS: { name: string; text: string }[] = [
+  { name: "Research", text: "We test popular trading concepts against historical price behavior." },
   {
-    q: "What happens after I sign up?",
-    a: "You go straight to a page with the WhatsApp Channel link, and we send one welcome email with the same link and setup steps.",
+    name: "Monitor",
+    text: "Our proprietary engine evaluates market direction, displacement and subsequent price behavior.",
   },
-  {
-    q: "Will you email me marketing?",
-    a: "Only if you tick the optional box, and not yet: we're not sending marketing emails for now. Either way you get the one welcome email.",
-  },
-  { q: "Is this financial advice?", a: "No. Myth vs Market is educational content. Trading involves risk, including loss of money." },
-  { q: "Do you sell my email?", a: "No. See the Privacy Policy for what we store and why." },
+  { name: "Evaluate", text: "We apply human judgment to the conditions it surfaces." },
+  { name: "Share", text: "We publish selected ideas with clear written levels and context." },
+  { name: "Report", text: "We document the outcomes, including losses, early closures and ideas that never triggered." },
 ];
 
-export function Faq() {
+export function Process() {
+  return (
+    <section className="section alt">
+      <div className="wrap">
+        <h2>Research → Monitor → Evaluate → Share → Report</h2>
+        <ol className="process">
+          {STEPS.map((s, i) => (
+            <li key={s.name} className="card">
+              <span className="step-num">{i + 1}</span>
+              <h3>{s.name}</h3>
+              <p>{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+export function FreeChannel() {
+  return (
+    <section className="section">
+      <div className="wrap narrow">
+        <h2>What the free channel includes</h2>
+        <ul className="ticks">
+          <li>Approximately one four-hour trade idea per week when a suitable opportunity exists.</li>
+          <li>Written entry conditions, stop loss and target information.</li>
+          <li>Supporting charts when useful.</li>
+          <li>Updates when an idea materially changes.</li>
+          <li>Outcome reporting, and a brief note when no suitable idea is available.</li>
+        </ul>
+        <p className="strong-line">
+          No live trading room. No constant chat to monitor. No manufactured daily signals. The free channel remains
+          free, with no obligation to upgrade.
+        </p>
+      </div>
+    </section>
+  );
+}
+
+export function Fit() {
   return (
     <section className="section alt">
       <div className="wrap narrow">
-        <p className="eyebrow">FAQ</p>
-        <h2>Questions</h2>
-        {FAQS.map((f) => (
-          <details className="faq" key={f.q}>
-            <summary>{f.q}</summary>
-            <p>{f.a}</p>
-          </details>
-        ))}
+        <h2>Is it for you?</h2>
+        <p>
+          If you know the basics of trading, prefer selective swing ideas and want help finding opportunities without
+          giving up control, this may be a good fit. If you expect daily signals, guaranteed returns or account
+          management, we are not the service for you.
+        </p>
+        <p className="see-how">See how we operate:</p>
+        <div className="cta-row">
+          <CtaLink href="/receipts" cta="receipts" where="home_fit" variant="secondary">
+            The Receipts
+          </CtaLink>
+          <CtaLink href="/faq" cta="faq" where="home_fit" variant="secondary">
+            Read the FAQ
+          </CtaLink>
+          <CtaLink href="/join" cta="join" where="home_fit">
+            Join Free
+          </CtaLink>
+        </div>
+        <RiskNote />
       </div>
     </section>
   );

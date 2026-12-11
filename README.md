@@ -45,14 +45,19 @@ These are set in Vercel → Settings → Environment Variables. Never commit the
 
 - **Welcome email:** `lib/email.ts`.
 - **WhatsApp link and consent/terms wording:** `lib/config.ts`. Bump the version string whenever wording changes.
-- **Landing sections:** `components/blocks.tsx`. Yellow "Placeholder" boxes mark content that's still to come.
+- **Pages:** Home (`components/blocks.tsx`), Our Edge (`app/our-edge`), FAQ (`lib/faq.ts`), The Receipts (`lib/receipts.ts`), Join (`app/join`). Copy is Gloria's approved wording; change it only with her OK.
+- **Receipts:** add entries to `RECEIPTS` in `lib/receipts.ts` and images to `public/receipts/`. Follow the publishing rules at the top of that file. Set `COVERAGE.complete` only if the list is the full, verified record.
+- **Engine name:** only ever "Market Behavior Engine" (`lib/config.ts`). No internal tool names, thresholds or unverified research figures on the site.
 - **Policy pages:** `app/privacy`, `app/terms`. Both show a "Draft wording" notice until they're approved.
 
 ## Tracking
 
 Vercel Web Analytics counts visits without cookies. Custom events:
 - `signup`
+- `cta_click` with `cta` (join, our_edge, receipts, faq) and `where` (the spot on the page)
 - `whatsapp_click`: a click only, not a confirmed follow.
+
+These only record once Vercel Web Analytics is switched on (needs Gloria's approval).
 
 Unique signups and their sources come from Airtable.
 

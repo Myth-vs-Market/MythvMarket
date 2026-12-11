@@ -15,6 +15,12 @@ export const TERMS_VERSION = "terms-v1-2026-12";
 
 export const SOURCE_SYSTEM = "mvm-site";
 
+// Public site address, used for links inside emails.
+export const SITE_URL = "https://mythvsmarket.com";
+
+// The only public name for the monitoring technology. Never use internal tool names.
+export const ENGINE_NAME = "Market Behavior Engine";
+
 export function isProductionDeploy(): boolean {
   return process.env.VERCEL_ENV === "production";
 }

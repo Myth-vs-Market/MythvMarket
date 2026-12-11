@@ -33,7 +33,7 @@ export default function Privacy() {
 
         <h2>Who processes it for us</h2>
         <ul>
-          <li><strong>Vercel</strong> hosts the site and counts page visits without cookies.</li>
+          <li><strong>Vercel</strong> hosts the site and counts page visits and button clicks without cookies.</li>
           <li><strong>Airtable</strong> stores the subscriber list.</li>
           <li><strong>Resend</strong> sends our emails.</li>
         </ul>
