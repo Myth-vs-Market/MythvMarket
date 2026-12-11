@@ -10,7 +10,7 @@ export default function Welcome() {
       <div className="wrap narrow center">
         <h1>You&apos;re registered. Tap below to join WhatsApp.</h1>
         <p className="lead" style={{ margin: "0 auto 28px" }}>
-          A welcome email with this link is on its way. You don&apos;t need to wait for it.
+          Check your inbox for our welcome email with this link. You don&apos;t need to wait for it.
         </p>
         <TrackedLink href={WHATSAPP_CHANNEL_URL} event="whatsapp_click" className="btn big">
           Join WhatsApp
