@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import CtaLink from "@/components/CtaLink.tsx";
 import RiskNote from "@/components/RiskNote.tsx";
-import ReceiptCard from "@/components/ReceiptCard.tsx";
-import { COVERAGE, RECEIPTS } from "@/lib/receipts.ts";
+import ReceiptCard, { statusTone } from "@/components/ReceiptCard.tsx";
+import { COVERAGE, RECEIPTS, UNTAKEN } from "@/lib/receipts.ts";
 
 export const metadata: Metadata = {
   title: "The Receipts | Myth vs Market",
@@ -14,7 +14,6 @@ export default function Receipts() {
     <>
       <section className="hero compact">
         <div className="wrap narrow">
-          
           <h1>The Receipts</h1>
           <p className="lead">
             See what our trade ideas look like in the real world. These dated examples show the original idea and what
@@ -31,18 +30,21 @@ export default function Receipts() {
               <p>
                 <strong>Period:</strong> {COVERAGE.period}.{" "}
                 {COVERAGE.complete
-                  ? "This is the full tracked record for the period."
+                  ? "This is our full tracked list for the period, including losses and ideas we didn't take."
                   : "These are selected examples, not the complete record."}
               </p>
-              {COVERAGE.complete && COVERAGE.countsByStatus && (
-                <p className="counts">
-                  {Object.entries(COVERAGE.countsByStatus).map(([k, v]) => (
-                    <span key={k} className="tag">
-                      {k}: {v}
-                    </span>
-                  ))}
-                </p>
-              )}
+              <p className="counts">
+                <span className="tag live">Live: {COVERAGE.taken.live}</span>
+                <span className="tag paper">Paper: {COVERAGE.taken.paper}</span>
+                <span className="tag status win">Wins: {COVERAGE.results.wins}</span>
+                <span className="tag status loss">Losses: {COVERAGE.results.losses}</span>
+                <span className="tag status neutral">Open: {COVERAGE.results.open}</span>
+                <span className="tag idea">Ideas not taken: {COVERAGE.notTaken}</span>
+              </p>
+              <p className="fine">
+                Times are when the idea or report was posted (US Central time), not exact fill times. Exit prices
+                weren&apos;t recorded, so results are shown as win, loss or early close rather than pips.
+              </p>
             </div>
           )}
 
@@ -51,10 +53,53 @@ export default function Receipts() {
               <p>Dated examples are being prepared and will be published here soon.</p>
             </div>
           ) : (
-            <div className="receipts">
-              {RECEIPTS.map((r) => (
-                <ReceiptCard key={r.id} r={r} />
-              ))}
+            <>
+              <h2>Trades taken</h2>
+              <div className="receipts">
+                {RECEIPTS.map((r) => (
+                  <ReceiptCard key={r.id} r={r} />
+                ))}
+              </div>
+            </>
+          )}
+
+          {UNTAKEN.length > 0 && (
+            <div className="untaken">
+              <h2>Ideas we didn&apos;t take</h2>
+              <p className="fine">
+                Ideas we watched or planned that never became trades. Levels are entry / stop / target at the last
+                recorded plan.
+              </p>
+              <div className="table-scroll">
+                <table className="untaken-table">
+                  <thead>
+                    <tr>
+                      <th>ID</th>
+                      <th>Idea</th>
+                      <th>First posted</th>
+                      <th>Levels</th>
+                      <th>Status</th>
+                      <th>Note</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {UNTAKEN.map((u) => (
+                      <tr key={u.id}>
+                        <td className="nowrap">{u.id}</td>
+                        <td className="nowrap">
+                          {u.pair} · {u.direction} · {u.timeframe}
+                        </td>
+                        <td className="nowrap">{u.firstSeen}</td>
+                        <td className="nowrap">{u.levels ?? "—"}</td>
+                        <td>
+                          <span className={`tag status ${statusTone(u.status)}`}>{u.status}</span>
+                        </td>
+                        <td>{u.note}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             </div>
           )}
 

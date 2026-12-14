@@ -153,3 +153,19 @@ details.faq p { margin-top: 10px; color: var(--muted); }
 /* ---- Join ---- */
 .join-grid { display: grid; gap: 40px; grid-template-columns: 1.1fr 1fr; align-items: start; }
 @media (max-width: 860px) { .join-grid { grid-template-columns: 1fr; } }
+
+/* ---- Receipts: untaken ideas ---- */
+.untaken { margin-top: 48px; }
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: var(--radius); }
+.untaken-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; min-width: 760px; }
+.untaken-table th, .untaken-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.untaken-table th { background: var(--bg-alt); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.untaken-table tr:last-child td { border-bottom: 0; }
+.nowrap { white-space: nowrap; }
+.receipts + .untaken, h2 + .receipts { margin-top: 16px; }
+.untaken-table .tag { white-space: nowrap; }
+
+/* ---- Receipts: level illustration ---- */
+.level-graphic { margin: 8px 0 12px; padding: 10px 10px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; max-width: 380px; }
+.level-graphic svg { display: block; width: 100%; height: auto; font-family: var(--font); }
+.level-graphic figcaption { font-size: 0.75rem; color: var(--muted); margin-top: 4px; font-style: italic; }

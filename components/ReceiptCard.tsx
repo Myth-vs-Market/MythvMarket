@@ -1,8 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Receipt } from "@/lib/receipts.ts";
+import LevelGraphic from "./LevelGraphic.tsx";
+
+export function statusTone(status: string): "win" | "loss" | "neutral" {
+  if (status.startsWith("Win")) return "win";
+  if (status.startsWith("Loss")) return "loss";
+  return "neutral";
+}
 
 export default function ReceiptCard({ r }: { r: Receipt }) {
-  const tone = r.status === "Win" ? "win" : r.status === "Loss" ? "loss" : "neutral";
   return (
     <article className="receipt card" id={r.id}>
       <header className="receipt-head">
@@ -11,13 +17,21 @@ export default function ReceiptCard({ r }: { r: Receipt }) {
           <h3>
             {r.pair} · {r.direction} · {r.timeframe}
           </h3>
-          <p className="fine">Published {r.publishedAt}</p>
+          <p className="fine">
+            Posted {r.publishedAt}
+            {r.takenAt && (
+              <>
+                <br />
+                Taken {r.takenAt}
+              </>
+            )}
+          </p>
         </div>
         <div className="receipt-tags">
           <span className={`tag ${r.evidence === "Live" ? "live" : r.evidence === "Paper" ? "paper" : "idea"}`}>
             {r.evidence}
           </span>
-          <span className={`tag status ${tone}`}>{r.status}</span>
+          <span className={`tag status ${statusTone(r.status)}`}>{r.status}</span>
         </div>
       </header>
 
@@ -27,7 +41,7 @@ export default function ReceiptCard({ r }: { r: Receipt }) {
           <dl>
             <dt>Entry</dt>
             <dd>{r.entry}</dd>
-            <dt>Stop / invalidation</dt>
+            <dt>Stop</dt>
             <dd>{r.stop}</dd>
             <dt>Target</dt>
             <dd>{r.target}</dd>
@@ -38,23 +52,25 @@ export default function ReceiptCard({ r }: { r: Receipt }) {
               </>
             )}
           </dl>
-          <img src={r.beforeImage} alt={`${r.id} original chart`} loading="lazy" />
+          {r.levelsNote && <p className="fine">{r.levelsNote}</p>}
+          <LevelGraphic id={r.id} pair={r.pair} direction={r.direction} entry={r.entry} stop={r.stop} target={r.target} />
+          {r.beforeImage && <img src={r.beforeImage} alt={`${r.id} original chart`} loading="lazy" />}
         </div>
         <div>
           <h4>What happened</h4>
           <dl>
-            <dt>Published idea result</dt>
+            <dt>Result</dt>
             <dd>{r.ideaResult}</dd>
-            {r.outcomeAt && (
-              <>
-                <dt>Outcome time</dt>
-                <dd>{r.outcomeAt}</dd>
-              </>
-            )}
             {r.personalExit && (
               <>
-                <dt>Separate personal exit</dt>
+                <dt>Our exit</dt>
                 <dd>{r.personalExit}</dd>
+              </>
+            )}
+            {r.outcomeAt && (
+              <>
+                <dt>When</dt>
+                <dd>{r.outcomeAt}</dd>
               </>
             )}
           </dl>
