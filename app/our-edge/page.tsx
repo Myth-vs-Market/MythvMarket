@@ -15,7 +15,6 @@ export default function OurEdge() {
     <>
       <section className="hero">
         <div className="wrap narrow-hero">
-          <p className="eyebrow">Our Edge</p>
           <h1>We start with market behavior, not market mythology.</h1>
           <p className="lead">
             Trading is full of named patterns and technical concepts. But recognizing a pattern on a chart is not the
@@ -26,10 +25,11 @@ export default function OurEdge() {
       </section>
 
       <section className="section alt">
-        <div className="wrap narrow">
+        <div className="wrap pair">
+          <div>
           <h2>Our research philosophy</h2>
           <p>
-            Our working thesis is that directional context and displacement — meaningful, forceful price movement —
+            Our working thesis is that directional context and displacement (meaningful, forceful price movement)
             provide a useful starting point for understanding market behavior. Instead of treating a moving average, fair
             value gap, order block or Fibonacci level as a standalone confirmation, we examine how it relates to the price
             movement that produced it.
@@ -39,11 +39,8 @@ export default function OurEdge() {
             information, under what conditions, and where they do not. We test the ideas rather than assume the labels
             are the explanation.
           </p>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap narrow">
+          </div>
+          <div>
           <h2>From research to proprietary technology</h2>
           <p>
             We have studied historical price data across multiple markets and years. That research informed the
@@ -54,22 +51,21 @@ export default function OurEdge() {
             Rather than requiring us to scan every chart manually, the engine surfaces conditions for review. It is not a
             price-prediction machine, an automated trading bot or a guarantee that a setup will succeed.
           </p>
+          </div>
         </div>
       </section>
 
-      <section className="section alt">
-        <div className="wrap narrow">
+      <section className="section">
+        <div className="wrap pair">
+          <div>
           <h2>Technology monitors. Human judgment evaluates.</h2>
           <p>
             We review what the engine identifies in its wider market context. Not every observation becomes a trade
             idea. When we select one for publication, we share the entry conditions, stop loss, target and relevant
             context. You decide whether it fits your circumstances.
           </p>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="wrap narrow">
+          </div>
+          <div>
           <h2>Why this matters for real life</h2>
           <p>
             Our technology helps us focus attention on interesting market activity rather than watching charts all day.
@@ -92,6 +88,7 @@ export default function OurEdge() {
             Historical observations and proprietary monitoring do not guarantee future trade outcomes. Trading involves
             substantial risk of loss; you remain responsible for your decisions and risk management.
           </RiskNote>
+          </div>
         </div>
       </section>
     </>

@@ -1,11 +1,10 @@
-import { Hero, Problem, Philosophy, Process, FreeChannel, Fit } from "@/components/blocks.tsx";
+import { Hero, ProblemPhilosophy, Process, FreeChannel, Fit } from "@/components/blocks.tsx";
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <Problem />
-      <Philosophy />
+      <ProblemPhilosophy />
       <Process />
       <FreeChannel />
       <Fit />

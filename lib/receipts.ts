@@ -1,4 +1,4 @@
-// The Receipts: from Gloria's "Mythvmarket Receipts Register" (tracked list, 9 Nov – 2 Dec 2026)
+// The Receipts: from Gloria's "Mythvmarket Receipts Register" (tracked list, 9 Nov to 2 Dec 2026)
 // and the #trade-signal-ideas Slack channel. Images: before/after charts from the Slack posts.
 //
 // Labels (decided by Darryl, Dec 15): a taken trade is Live unless the post says "paper" (Gloria)
@@ -15,9 +15,9 @@
 export type Evidence = "Paper" | "Live" | "Idea only";
 export type Status =
   | "Win"
-  | "Win – early close"
+  | "Win, early close"
   | "Loss"
-  | "Loss – early close"
+  | "Loss, early close"
   | "Open"
   | "Not triggered"
   | "Not taken"
@@ -175,7 +175,7 @@ export const RECEIPTS: Receipt[] = [
     direction: "Short",
     timeframe: "H4",
     publishedAt: `10 Nov 2026, 04:03 ${CT}`,
-    status: "Win – early close",
+    status: "Win, early close",
     entry: "212.058",
     stop: "214.204",
     target: "209.142",
@@ -190,7 +190,7 @@ export const RECEIPTS: Receipt[] = [
     direction: "Short",
     timeframe: "H4",
     publishedAt: `10 Nov 2026, 05:58 ${CT}`,
-    status: "Win – early close",
+    status: "Win, early close",
     entry: "177.451",
     stop: "178.472",
     target: "176.139",
@@ -211,7 +211,7 @@ export const RECEIPTS: Receipt[] = [
     timeframe: "H4",
     publishedAt: `12 Nov 2026, 04:41 ${CT} (idea)`,
     takenAt: `18 Nov 2026, 04:07 ${CT} (entry reported)`,
-    status: "Win – early close",
+    status: "Win, early close",
     entry: "159.292",
     stop: "157.633",
     target: "161.140",
@@ -235,7 +235,7 @@ export const RECEIPTS: Receipt[] = [
     timeframe: "H4",
     publishedAt: `18 Nov 2026, 04:18 ${CT} (idea chart)`,
     takenAt: `19 Nov 2026, 06:23 ${CT} (entry reported)`,
-    status: "Win – early close",
+    status: "Win, early close",
     entry: "176.064",
     stop: "177.225",
     target: "174.288",
@@ -272,7 +272,7 @@ export const RECEIPTS: Receipt[] = [
     direction: "Short",
     timeframe: "H4",
     publishedAt: `24 Nov 2026, 09:12 ${CT}`,
-    status: "Loss – early close",
+    status: "Loss, early close",
     entry: "208.905",
     stop: "210.681",
     target: "206.825",
@@ -327,7 +327,7 @@ function countCoverage(): Coverage {
   const losses = RECEIPTS.filter((r) => r.status.startsWith("Loss")).length;
   const open = RECEIPTS.filter((r) => r.status === "Open").length;
   return {
-    period: "9 November – 2 December 2026",
+    period: "9 November to 2 December 2026",
     complete: true,
     taken: { live, paper },
     results: { wins, losses, open },

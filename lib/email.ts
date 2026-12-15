@@ -43,7 +43,7 @@ FAQ: ${FAQ_URL}
 
 No payment or obligation to upgrade.
 
-— Gloria, ${SITE_NAME}
+Gloria, ${SITE_NAME}
 
 --
 You're getting this one-time email because you signed up at mythvsmarket.com.
@@ -85,7 +85,7 @@ export function welcomeHtml(firstName: string): string {
 <p style="${p}font-size:14px;color:#4b5563;">Button not working? Copy this link: <a href="${link}" style="color:#2563eb;word-break:break-all;">${link}</a></p>
 <p style="${p}">See how we operate: <a href="${RECEIPTS_URL}" style="color:#2563eb;">The Receipts</a> and <a href="${FAQ_URL}" style="color:#2563eb;">FAQ</a>.</p>
 <p style="${p}">No payment or obligation to upgrade.</p>
-<p style="margin:0 0 32px 0;">— Gloria, ${SITE_NAME}</p>
+<p style="margin:0 0 32px 0;">Gloria, ${SITE_NAME}</p>
 </td></tr>
 <tr><td style="padding:16px 32px 32px 32px;border-top:1px solid #e5e7eb;${font}font-size:12px;line-height:18px;color:#6b7280;">
 You're getting this one-time email because you signed up at mythvsmarket.com.<br>

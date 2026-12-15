@@ -17,7 +17,7 @@ export default function Join() {
           <p className="eyebrow">Join Free</p>
           <h1>Join our free WhatsApp channel</h1>
           <p className="lead">
-            Receive approximately one selective four-hour trade idea per week when available, plus relevant updates —
+            Receive approximately one selective four-hour trade idea per week when available, plus relevant updates,
             powered by our proprietary {ENGINE_NAME}.
           </p>
           <p>No payment required; no obligation to upgrade.</p>

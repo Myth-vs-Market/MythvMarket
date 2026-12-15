@@ -91,7 +91,7 @@ export default function Receipts() {
                           {u.pair} · {u.direction} · {u.timeframe}
                         </td>
                         <td className="nowrap">{u.firstSeen}</td>
-                        <td className="nowrap">{u.levels ?? "—"}</td>
+                        <td className="nowrap">{u.levels ?? "Not stated"}</td>
                         <td>
                           <span className={`tag status ${statusTone(u.status)}`}>{u.status}</span>
                         </td>

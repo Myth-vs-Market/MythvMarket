@@ -15,11 +15,11 @@ export default function CtaLink({
   href: string;
   cta: string;
   where: string;
-  variant?: "primary" | "secondary";
+  variant?: "primary" | "secondary" | "link";
   children: React.ReactNode;
 }) {
   const external = href.startsWith("http");
-  const className = variant === "primary" ? "btn" : "btn btn-secondary";
+  const className = variant === "primary" ? "btn" : variant === "link" ? "text-cta" : "btn btn-secondary";
   const onClick = () => track("cta_click", { cta, where });
   if (external) {
     return (

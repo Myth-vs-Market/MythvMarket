@@ -1,10 +1,23 @@
 "use client";
 
+import type React from "react";
 import { useEffect, useRef, useState } from "react";
 
 // Plays a short "reveal" of the original close chart once, when it scrolls into view.
 // The poster is the full final chart, so anyone who can't or won't play it still sees the result.
-export default function RevealVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+export default function RevealVideo({
+  src,
+  poster,
+  label,
+  caption,
+  className = "",
+}: {
+  src: string;
+  poster: string;
+  label: string;
+  caption?: React.ReactNode | null; // null hides the caption (the page shows its own)
+  className?: string;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   const [ended, setEnded] = useState(false);
   const [canAutoplay, setCanAutoplay] = useState(false);
@@ -37,7 +50,7 @@ export default function RevealVideo({ src, poster, label }: { src: string; poste
   };
 
   return (
-    <figure className="receipt-shot reveal">
+    <figure className={`receipt-shot reveal ${className}`}>
       <div className="reveal-frame">
         <video
           ref={ref}
@@ -55,9 +68,9 @@ export default function RevealVideo({ src, poster, label }: { src: string; poste
           </button>
         )}
       </div>
-      <figcaption>
-        {label}. The original close chart, revealed step by step from the entry. Not live price data.
-      </figcaption>
+      {caption !== null && <figcaption>
+        {caption ?? <>{label}. The original close chart, revealed step by step from the entry. Not live price data.</>}
+      </figcaption>}
     </figure>
   );
 }
