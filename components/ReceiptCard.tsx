@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
 import type { Receipt } from "@/lib/receipts.ts";
 import LevelGraphic from "./LevelGraphic.tsx";
+import RevealVideo from "./RevealVideo.tsx";
 
 export function statusTone(status: string): "win" | "loss" | "neutral" {
   if (status.startsWith("Win")) return "win";
@@ -54,7 +55,14 @@ export default function ReceiptCard({ r }: { r: Receipt }) {
           </dl>
           {r.levelsNote && <p className="fine">{r.levelsNote}</p>}
           <LevelGraphic id={r.id} pair={r.pair} direction={r.direction} entry={r.entry} stop={r.stop} target={r.target} />
-          {r.beforeImage && <img src={r.beforeImage} alt={`${r.id} original chart`} loading="lazy" />}
+          {r.beforeImage && (
+            <figure className="receipt-shot">
+              <a href={r.beforeImage} target="_blank" rel="noopener">
+                <img src={r.beforeImage} alt={`${r.id}: ${r.beforeCaption ?? "original chart"}`} loading="lazy" />
+              </a>
+              <figcaption>{r.beforeCaption ?? "Original chart"} (original screenshot; tap to enlarge)</figcaption>
+            </figure>
+          )}
         </div>
         <div>
           <h4>What happened</h4>
@@ -74,7 +82,17 @@ export default function ReceiptCard({ r }: { r: Receipt }) {
               </>
             )}
           </dl>
-          {r.afterImage && <img src={r.afterImage} alt={`${r.id} outcome chart`} loading="lazy" />}
+          {r.revealVideo && r.revealPoster && (
+            <RevealVideo src={r.revealVideo} poster={r.revealPoster} label="What happened after entry" />
+          )}
+          {r.afterImage && (
+            <figure className="receipt-shot">
+              <a href={r.afterImage} target="_blank" rel="noopener">
+                <img src={r.afterImage} alt={`${r.id}: ${r.afterCaption ?? "outcome chart"}`} loading="lazy" />
+              </a>
+              <figcaption>{r.afterCaption ?? "Outcome chart"} (original screenshot; tap to enlarge)</figcaption>
+            </figure>
+          )}
         </div>
       </div>
       {r.reconstructed && <p className="fine">Note: this record was reconstructed after the fact.</p>}

@@ -42,7 +42,8 @@ export default function Receipts() {
                 <span className="tag idea">Ideas not taken: {COVERAGE.notTaken}</span>
               </p>
               <p className="fine">
-                Times are when the idea or report was posted (US Central time), not exact fill times. Exit prices
+                Charts are the original screenshots posted at the time, cropped only to remove account details. Times are
+                when the idea or report was posted (US Central time), not exact fill times. Exit prices
                 weren&apos;t recorded, so results are shown as win, loss or early close rather than pips.
               </p>
             </div>

@@ -36,11 +36,15 @@ export type Receipt = {
   target: string;
   context?: string;
   levelsNote?: string; // where the levels come from, when not the first post
-  beforeImage?: string;
+  beforeImage?: string; // original screenshot posted with the idea or entry
+  beforeCaption?: string;
   outcomeAt?: string;
   ideaResult: string;
   personalExit?: string;
-  afterImage?: string;
+  afterImage?: string; // original screenshot posted with the close report
+  afterCaption?: string;
+  revealVideo?: string; // short reveal of the original close chart (MP4)
+  revealPoster?: string; // final frame of that reveal (the full chart)
   evidence: Evidence;
   reconstructed?: boolean;
 };
@@ -81,6 +85,12 @@ export const RECEIPTS: Receipt[] = [
     context: "Planned entry at the 0.618 retracement on the 4-hour chart.",
     outcomeAt: `11 Nov 2026, 04:05 ${CT} (close report)`,
     ideaResult: "Win, reported 11 Nov",
+    beforeImage: "/receipts/TI-01-before.webp",
+    beforeCaption: "Chart posted with the idea, 9 Nov",
+    afterImage: "/receipts/TI-01-after.webp",
+    revealVideo: "/receipts/TI-01-reveal.mp4",
+    revealPoster: "/receipts/TI-01-reveal.webp",
+    afterCaption: "Chart posted with the close report, 11 Nov",
     evidence: "Live",
   },
   {
@@ -96,6 +106,12 @@ export const RECEIPTS: Receipt[] = [
     context: "Falling EMAs; price reached a fair value gap at the 0.61 Fibonacci level.",
     outcomeAt: `13 Nov 2026, 04:18 ${CT} (close report)`,
     ideaResult: "Win",
+    beforeImage: "/receipts/TI-02-before.webp",
+    beforeCaption: "Chart posted with the entry, 9 Nov",
+    afterImage: "/receipts/TI-02-after.webp",
+    revealVideo: "/receipts/TI-02-reveal.mp4",
+    revealPoster: "/receipts/TI-02-reveal.webp",
+    afterCaption: "Chart posted with the close report, 13 Nov",
     evidence: "Live",
   },
   {
@@ -111,6 +127,12 @@ export const RECEIPTS: Receipt[] = [
     context: "Small test trade, testing a late entry after the main move had played out.",
     outcomeAt: `13 Nov 2026, 04:06 ${CT} (close report)`,
     ideaResult: "Loss",
+    beforeImage: "/receipts/TI-03-before.webp",
+    beforeCaption: "Chart posted with the entry, 9 Nov",
+    afterImage: "/receipts/TI-03-after.webp",
+    revealVideo: "/receipts/TI-03-reveal.mp4",
+    revealPoster: "/receipts/TI-03-reveal.webp",
+    afterCaption: "Chart posted with the close report, 13 Nov",
     evidence: "Paper",
   },
   {
@@ -141,6 +163,10 @@ export const RECEIPTS: Receipt[] = [
     target: "1.33394",
     outcomeAt: `10 Nov 2026, 12:53 ${CT} (close report)`,
     ideaResult: "Paper win (exit price not recorded)",
+    beforeImage: "/receipts/TI-08-before.webp",
+    beforeCaption: "Daily chart posted with the paper entry, 10 Nov",
+    afterImage: "/receipts/TI-08-after.webp",
+    afterCaption: "4-hour chart posted with the paper win, 10 Nov",
     evidence: "Paper",
   },
   {
@@ -170,6 +196,12 @@ export const RECEIPTS: Receipt[] = [
     target: "176.139",
     outcomeAt: `16 Nov 2026, 04:32 ${CT} (close report)`,
     ideaResult: "Closed early in profit",
+    beforeImage: "/receipts/TI-10-before.webp",
+    beforeCaption: "Chart posted with the entry, 10 Nov",
+    afterImage: "/receipts/TI-10-after.webp",
+    revealVideo: "/receipts/TI-10-reveal.mp4",
+    revealPoster: "/receipts/TI-10-reveal.webp",
+    afterCaption: "Chart posted with the close report, 16 Nov",
     evidence: "Live",
   },
   {
@@ -188,6 +220,12 @@ export const RECEIPTS: Receipt[] = [
     outcomeAt: `1 Dec 2026, 13:02 ${CT} (close report)`,
     ideaResult: "Target was reached later, on 2 Dec",
     personalExit: "Closed manually in profit on 1 Dec, before the target",
+    beforeImage: "/receipts/TI-15-before.webp",
+    beforeCaption: "Daily chart posted with the entry report, 18 Nov",
+    afterImage: "/receipts/TI-15-after.webp",
+    revealVideo: "/receipts/TI-15-reveal.mp4",
+    revealPoster: "/receipts/TI-15-reveal.webp",
+    afterCaption: "4-hour chart posted with the close report, 1 Dec. It shows two positions on this idea.",
     evidence: "Live",
   },
   {
@@ -204,6 +242,12 @@ export const RECEIPTS: Receipt[] = [
     levelsNote: "Levels from the 19 Nov entry chart (the 18 Nov plan was 176.291 / 177.345 / 174.515).",
     outcomeAt: `20 Nov 2026, 03:53 ${CT} (close report)`,
     ideaResult: "Closed early in profit",
+    beforeImage: "/receipts/TI-19-before.webp",
+    beforeCaption: "Chart posted with the entry, 19 Nov",
+    afterImage: "/receipts/TI-19-after.webp",
+    revealVideo: "/receipts/TI-19-reveal.mp4",
+    revealPoster: "/receipts/TI-19-reveal.webp",
+    afterCaption: "Chart posted with the close report, 20 Nov",
     evidence: "Live",
   },
   {
@@ -218,6 +262,8 @@ export const RECEIPTS: Receipt[] = [
     target: "1.08853",
     outcomeAt: `30 Nov 2026, 09:18 ${CT} (close report)`,
     ideaResult: "Target hit",
+    beforeImage: "/receipts/EX-20261124-EU-before.webp",
+    beforeCaption: "Chart posted with the entry, 24 Nov",
     evidence: "Live",
   },
   {
@@ -232,6 +278,12 @@ export const RECEIPTS: Receipt[] = [
     target: "206.825",
     outcomeAt: `1 Dec 2026, 12:58 ${CT} (close report)`,
     ideaResult: "Closed manually at a small loss after the trend appeared to change",
+    beforeImage: "/receipts/EX-20261124-GJ-before.webp",
+    beforeCaption: "Chart posted with the entry, 24 Nov",
+    afterImage: "/receipts/EX-20261124-GJ-after.webp",
+    revealVideo: "/receipts/EX-20261124-GJ-reveal.mp4",
+    revealPoster: "/receipts/EX-20261124-GJ-reveal.webp",
+    afterCaption: "Chart posted with the close report, 1 Dec",
     evidence: "Live",
   },
   {
@@ -246,6 +298,8 @@ export const RECEIPTS: Receipt[] = [
     target: "0.83850",
     context: "Fibonacci level + support + fair value gap. Posted with a warning that the reversal might be early.",
     ideaResult: "Open at the last report; no close posted yet",
+    beforeImage: "/receipts/TI-23-before.webp",
+    beforeCaption: "Chart posted with the entry, 30 Nov",
     evidence: "Live",
   },
 ];

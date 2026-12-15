@@ -169,3 +169,12 @@ details.faq p { margin-top: 10px; color: var(--muted); }
 .level-graphic { margin: 8px 0 12px; padding: 10px 10px 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; max-width: 380px; }
 .level-graphic svg { display: block; width: 100%; height: auto; font-family: var(--font); }
 .level-graphic figcaption { font-size: 0.75rem; color: var(--muted); margin-top: 4px; font-style: italic; }
+
+/* ---- Receipts: original screenshots ---- */
+.receipt-shot { margin: 12px 0 0; }
+.receipt-shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.receipt-shot figcaption { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+.reveal-frame { position: relative; }
+.reveal video { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #111; }
+.reveal-replay { position: absolute; left: 8px; top: 8px; padding: 6px 12px; border-radius: 999px; border: 0; background: rgba(0,0,0,0.72); color: #fff; font: inherit; font-size: 0.8rem; cursor: pointer; min-height: 32px; padding: 4px 10px; }
+.reveal-replay:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
